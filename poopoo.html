@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Will You Be My Girlfriend?</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #ffe6ec;
+            margin-top: 40px;
+        }
+
+        img {
+            width: 300px;
+        }
+
+        h1 {
+            color: #ff3366;
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        button {
+            font-size: 22px;
+            padding: 15px 30px;
+            margin: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background: red;
+            color: white;
+            border: none;
+        }
+
+        #noBtn {
+            background: gray;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <img src="bob.gif" alt="Bob the Minion">
+
+    <h1>Will you be my girlfriend? ❤️</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">OMG YES</button>
+        <button id="noBtn">hell no</button>
+    </div>
+
+    <script>
+        let noSize = 1;
+        let yesSize = 1;
+
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+
+        noBtn.addEventListener("click", () => {
+
+            noSize *= 0.7;     // shrink NO
+            yesSize *= 1.3;    // grow YES
+
+            noBtn.style.transform = `scale(${noSize})`;
+            yesBtn.style.transform = `scale(${yesSize})`;
+
+            if (noSize < 0.1) {
+                noBtn.style.visibility = "hidden";
+            }
+        });
+
+        yesBtn.addEventListener("click", () => {
+            window.location.href = "success.html";
+        });
+    </script>
+
+</body>
+</html>
